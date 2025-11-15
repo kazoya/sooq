@@ -1,0 +1,347 @@
+
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user on the Classifiedly platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "User's phone number for login and communication.",
+          "format": "string"
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address for login and communication.",
+          "format": "email"
+        },
+        "googleId": {
+          "type": "string",
+          "description": "User's Google ID for login via Google OAuth."
+        },
+        "appleId": {
+          "type": "string",
+          "description": "User's Apple ID for login via Apple OAuth."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "description": "Status of user verification (e.g., 'pending', 'verified')."
+        },
+        "profilePicture": {
+          "type": "string",
+          "description": "URL to the user's profile picture.",
+          "format": "uri"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Listing": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Listing",
+      "type": "object",
+      "description": "Represents an item listed for sale or trade on the Classifiedly platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Listing entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created the listing. (Relationship: User 1:N Listing)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to the Category the listing belongs to. (Relationship: Category 1:N Listing)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the listing."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the item for sale or trade."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the item."
+        },
+        "condition": {
+          "type": "string",
+          "description": "Condition of the item (e.g., 'new', 'used', 'like new')."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "URLs of images associated with the listing.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "string",
+          "description": "Geolocation of the item (e.g., latitude, longitude)."
+        },
+        "postedDate": {
+          "type": "string",
+          "description": "Date and time when the listing was posted.",
+          "format": "date-time"
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Date when the listing expires.",
+          "format": "date-time"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Indicates whether the listing is featured."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "categoryId",
+        "title",
+        "description",
+        "price",
+        "condition",
+        "imageUrls",
+        "location",
+        "postedDate",
+        "expiryDate"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category for listings on the Classifiedly platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the category (e.g., 'Cars', 'Real Estate')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the category."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image representing the category.",
+          "format": "uri"
+        },
+        "parentCategoryId": {
+          "type": "string",
+          "description": "Reference to the parent Category, if this is a subcategory. (Relationship: Category 1:N Category (Self-Referential))"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "imageUrl"
+      ]
+    },
+    "Chat": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Chat",
+      "type": "object",
+      "description": "Represents a chat conversation between two users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Chat entity."
+        },
+        "user1Id": {
+          "type": "string",
+          "description": "Reference to the first User in the chat. (Relationship: User 1:N Chat)"
+        },
+        "user2Id": {
+          "type": "string",
+          "description": "Reference to the second User in the chat. (Relationship: User 1:N Chat)"
+        },
+        "listingId": {
+          "type": "string",
+          "description": "Reference to the Listing related to the chat. (Relationship: Listing 1:N Chat)"
+        },
+        "messages": {
+          "type": "array",
+          "description": "Array of message objects.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the chat was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "user1Id",
+        "user2Id",
+        "messages",
+        "createdAt"
+      ]
+    },
+    "Report": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Report",
+      "type": "object",
+      "description": "Represents a report filed by a user against a listing or another user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Report entity."
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "Reference to the User who filed the report. (Relationship: User 1:N Report)"
+        },
+        "reportedId": {
+          "type": "string",
+          "description": "Reference to the User being reported. (Relationship: User 1:N Report)"
+        },
+        "listingId": {
+          "type": "string",
+          "description": "Reference to the Listing being reported. (Relationship: Listing 1:N Report)"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the report."
+        },
+        "description": {
+          "type": "string",
+          "description": "Additional details about the report."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the report (e.g., 'pending', 'reviewed', 'resolved')."
+        },
+        "reportedDate": {
+          "type": "string",
+          "description": "Date and time when the report was filed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "reporterId",
+        "reason",
+        "description",
+        "status",
+        "reportedDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles, using path-based ownership for access control.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/listings/{listingId}",
+        "definition": {
+          "entityName": "Listing",
+          "schema": {
+            "$ref": "#/backend/entities/Listing"
+          },
+          "description": "Stores all listings in a single root collection. This collection should be publicly readable.",
+          "params": [
+            {
+              "name": "listingId",
+              "description": "The unique identifier for the listing."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores categories for listings. Public read access, restricted write access.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/chats/{chatId}",
+        "definition": {
+          "entityName": "Chat",
+          "schema": {
+            "$ref": "#/backend/entities/Chat"
+          },
+          "description": "Stores chat conversations between users. Includes denormalized 'user1Id' and 'user2Id' for authorization independence.",
+          "params": [
+            {
+              "name": "chatId",
+              "description": "The unique identifier for the chat."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reports/{reportId}",
+        "definition": {
+          "entityName": "Report",
+          "schema": {
+            "$ref": "#/backend/entities/Report"
+          },
+          "description": "Stores reports filed by users. Includes denormalized 'reporterId' and 'reportedId' for authorization independence.",
+          "params": [
+            {
+              "name": "reportId",
+              "description": "The unique identifier for the report."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to adhere to the principles of Authorization Independence, Structural Segregation, and Access Modeling. User data is stored in a path-based ownership structure under `/users/{userId}`, ensuring that access control is directly tied to the user's ID. Listings are stored in a single root collection `/listings` to allow for global querying and browsing, with security rules ensuring only authenticated users can create and only owners can modify their own listings. Categories are stored in a separate `/categories` collection with global read access but restricted write access. Chats are located under `/chats/{chatId}`, including the user IDs involved for easy querying and access control. Reports are stored in the `/reports/{reportId}` collection and include both the reporter's and reported user's IDs, which facilitates efficient moderation and access control.\n\nTo ensure Authorization Independence (CRITICAL), the `Chat` documents include `user1Id` and `user2Id` and the `Listing` documents include the `userId`, so that security rules do not need to make `get()` calls to other documents in order to authorize requests. The `Report` documents also include the `reporterId` and `reportedId` for the same reason. \n\nThis structure facilitates simple, robust, and easily debuggable security rules, by ensuring that all documents in a collection share the same security requirements (Structural Segregation) and uses consistent patterns for authorization (Access Modeling). It supports required QAPs by segregating data based on access needs and using path-based ownership and membership maps where appropriate."
+  }
+}

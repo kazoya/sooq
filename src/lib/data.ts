@@ -1,0 +1,21 @@
+
+export const categories = [
+    { name: 'Cars and Vehicles', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Autos_taxonomy.png', count: 1234, href: '/browse/cars-and-vehicles' },
+    { name: 'Real Estate', icon: 'https://opensooqui2.os-cdn.com/api/apiV/web/categories/Properties.webp', count: 567, href: '/browse/real-estate' },
+    { name: 'Vacancies', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/JobsVertical.png', count: 480, href: '/browse/vacancies' },
+    { name: 'Job Seekers', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/JobsVertical.png', count: 410, href: '/browse/job-seekers' },
+    { name: 'Electronics', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Electronics.png', count: 2345, href: '/browse/electronics' },
+    { name: 'Laptops and Computers', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/ComputerAndLaptops.png', count: 456, href: '/browse/laptops-and-computers' },
+    { name: 'Mobiles and Tablets', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/MobileTablet.png', count: 3456, href: '/browse/mobiles-and-tablets' },
+    { name: 'Video Games', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Gaming.png', count: 789, href: '/browse/video-games' },
+    { name: 'Services', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Services.png', count: 123, href: '/browse/services' },
+    { name: 'Home and Garden', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/HomeAndFurniture.png', count: 1122, href: '/browse/home-and-garden' },
+    { name: 'Women\'s Fashion', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/ClothingAndAccessories.png', count: 987, href: '/browse/womens-fashion' },
+    { name: 'Men\'s Fashion', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/MenFashion.png', count: 678, href: '/browse/mens-fashion' },
+    { name: 'Baby and Kids', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/BabyKids.png', count: 456, href: '/browse/baby-and-kids' },
+    { name: 'Business and Industrial', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/BusinessIndustrial.png', count: 135, href: '/browse/business-and-industrial' },
+    { name: 'Sports and Fitness', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Sports.png', count: 246, href: '/browse/sports-and-fitness' },
+    { name: 'Books and Hobbies', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/BooksHobbies.png', count: 357, href: '/browse/books-and-hobbies' },
+    { name: 'Pets and Animals', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Animals.png', count: 345, href: '/browse/pets-and-animals' },
+    { name: 'Food', icon: 'https://opensooqui2.os-cdn.com/api/apiV/android/xxh/new_addpost/Food.png', count: 101, href: '/browse/food' },
+];

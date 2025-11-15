@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 43% 95%; /* #E8EAF6 */
+    --foreground: 233 36% 20%;
+    --card: 230 43% 100%;
+    --card-foreground: 233 36% 20%;
+    --popover: 230 43% 100%;
+    --popover-foreground: 233 36% 20%;
+    --primary: 233 36% 48%; /* #3F51B5 */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 230 43% 90%;
+    --secondary-foreground: 233 36% 20%;
+    --muted: 230 43% 90%;
+    --muted-foreground: 233 36% 40%;
+    --accent: 174 100% 29%; /* #009688 */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 43% 88%;
+    --input: 230 43% 88%;
+    --ring: 233 36% 48%;
+    --chart-1: 233 36% 48%;
+    --chart-2: 174 100% 29%;
+    --chart-3: 210 40% 96.1%;
+    --chart-4: 220 70% 50%;
+    --chart-5: 160 60% 45%;
+    --radius: 0.5rem;
+    --font-family-body: 'PT Sans';
+    --font-family-headline: 'PT Sans';
+  }
+
+  .dark {
+    --background: 233 20% 10%;
+    --foreground: 0 0% 98%;
+    --card: 233 20% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 233 20% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 233 36% 65%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 233 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 233 20% 20%;
+    --muted-foreground: 233 20% 60%;
+    --accent: 174 100% 40%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 233 20% 20%;
+    --input: 233 20% 20%;
+    --ring: 233 36% 65%;
+    --chart-1: 233 36% 65%;
+    --chart-2: 174 100% 40%;
+    --chart-3: 210 40% 15%;
+    --chart-4: 220 70% 50%;
+    --chart-5: 160 60% 45%;
+  }
+
+  html[lang="ar"] {
+    --font-family-body: 'Cairo';
+    --font-family-headline: 'Cairo';
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

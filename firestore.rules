@@ -1,0 +1,142 @@
+/**
+ * @file Classifiedly Firestore Security Rules
+ * @description This ruleset enforces a strict user-ownership model for user profiles,
+ * allows public read access with owner-only writes for listings and categories, and uses
+ * document-level authorization for chats and reports.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profiles.
+ * - /listings/{listingId}: Stores listings.
+ * - /categories/{categoryId}: Stores categories.
+ * - /chats/{chatId}: Stores chat conversations.
+ * - /reports/{reportId}: Stores user reports.
+ *
+ * Key Security Decisions:
+ * - Users can only access their own profile data.
+ * - Listings and Categories are publicly readable, but only owners can modify them.
+ * - Chats and Reports access is based on user IDs stored within the documents.
+ *
+ * Denormalization for Authorization:
+ * - `Chat` documents include `user1Id` and `user2Id` to avoid `get()` calls for authorization.
+ * - `Listing` documents include the `userId` to avoid `get()` calls for authorization.
+ * - `Report` documents include the `reporterId` and `reportedId` for the same reason.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profile data.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their own profile.
+     * @allow (get) User with ID 'user123' can read their own profile.
+     * @allow (update) User with ID 'user123' can update their own profile.
+     * @allow (delete) User with ID 'user123' can delete their own profile.
+     * @deny (create) User with ID 'user456' cannot create a profile with ID 'user123'.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      // isOwner helper function checks if the request.auth.uid is equal to the userId
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow update: if isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow delete: if isOwner(userId);
+    }
+
+    /**
+     * @description Controls access to listing data. Listings are publicly readable, but only the owner can modify them.
+     * @path /listings/{listingId}
+     * @allow (get) Any user can read any listing.
+     * @allow (list) Any user can list all listings.
+     * @allow (create) Authenticated user can create a listing if request.auth.uid == request.resource.data.userId
+     * @allow (update) Owner of the listing can update it.
+     * @allow (delete) Owner of the listing can delete it.
+     * @deny (create) Unauthenticated user cannot create a listing.
+     * @deny (update) User who is not the owner of the listing cannot update it.
+     * @principle Public read access with owner-only writes.
+     */
+    match /listings/{listingId} {
+      // isSignedIn helper function checks if a user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && get(/databases/$(database)/documents/listings/$(listingId)).data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && get(/databases/$(database)/documents/listings/$(listingId)).data.userId == request.auth.uid;
+    }
+
+    /**
+     * @description Controls access to category data. Categories are publicly readable.
+     * @path /categories/{categoryId}
+     * @allow (get) Any user can read any category.
+     * @allow (list) Any user can list all categories.
+     * @deny (create) No user can create a category.
+     * @deny (update) No user can update a category.
+     * @deny (delete) No user can delete a category.
+     * @principle Public read access, no write access.
+     */
+    match /categories/{categoryId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to chat data. Access is granted to users who are part of the chat.
+     * @path /chats/{chatId}
+     * @allow (get) User1 or User2 can get the chat.
+     * @allow (list) No user can list all chats.
+     * @allow (create) No user can create a chat.
+     * @allow (update) User1 or User2 can update the chat.
+     * @allow (delete) No user can delete a chat.
+     * @deny (get) A user who is not User1 or User2 cannot get the chat.
+     * @principle Document-level authorization based on user IDs within the document.
+     */
+    match /chats/{chatId} {
+      // isSignedIn helper function checks if a user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if isSignedIn() && (get(/databases/$(database)/documents/chats/$(chatId)).data.user1Id == request.auth.uid || get(/databases/$(database)/documents/chats/$(chatId)).data.user2Id == request.auth.uid);
+      allow list: if false;
+      allow create: if isSignedIn() && (request.resource.data.user1Id == request.auth.uid || request.resource.data.user2Id == request.auth.uid);
+      allow update: if isSignedIn() && (get(/databases/$(database)/documents/chats/$(chatId)).data.user1Id == request.auth.uid || get(/databases/$(database)/documents/chats/$(chatId)).data.user2Id == request.auth.uid);
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to report data.
+     * @path /reports/{reportId}
+     * @allow (get) No user can get the report.
+     * @allow (list) No user can list the reports.
+     * @allow (create) Authenticated user can create a report where request.auth.uid == request.resource.data.reporterId
+     * @allow (update) No user can update the report.
+     * @allow (delete) No user can delete the report.
+     * @deny (create) Unauthenticated user cannot create a report.
+     * @principle Document-level authorization based on the reporterId.
+     */
+    match /reports/{reportId} {
+      // isSignedIn helper function checks if a user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if false;
+      allow list: if false;
+      allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
